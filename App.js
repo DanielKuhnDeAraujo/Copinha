@@ -4,6 +4,9 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import HomeScreen from './components/HomeScreen';
 import Contato from './components/Contato';
+import Historia from './components/Historia';
+import CopasBrasil from './components/CopasBrasil';
+import Album from './components/Album';
 import { Ionicons } from '@expo/vector-icons';
 
 const Drawer = createDrawerNavigator();
@@ -13,6 +16,9 @@ export  default function App() {
     <NavigationContainer>
       <Drawer.Navigator
         screenOptions={{
+          headerStyle: {
+          backgroundColor: '#00660e',
+          },
           drawerActiveTintColor: 'white',
           drawerActiveBackgroundColor: '#003CB3',
           drawerInactiveTintColor: '#003CB3',
@@ -29,7 +35,61 @@ export  default function App() {
               <Text
                 style={[
                   style,
-                  { color: '#003CB3', fontSize: 18, fontWeight: 'bold' },
+                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                ]}>
+                {children}
+              </Text>
+            ),
+          }}
+        />
+        <Drawer.Screen
+          name="Historia"
+          component={Historia}
+          options={{
+            drawerIcon: ({ color, size }) => (
+              <Ionicons name="book-outline" size={size} color={color} />
+            ),
+            headerTitle: ({ tintColor, style, children }) => (
+              <Text
+                style={[
+                  style,
+                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                ]}>
+                {children}
+              </Text>
+            ),
+          }}
+        />
+        <Drawer.Screen
+          name="CopasBrasil"
+          component={CopasBrasil}
+          options={{
+            drawerIcon: ({ color, size }) => (
+              <Ionicons name="book-outline" size={size} color={color} />
+            ),
+            headerTitle: ({ tintColor, style, children }) => (
+              <Text
+                style={[
+                  style,
+                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                ]}>
+                {children}
+              </Text>
+            ),
+          }}
+        />
+        <Drawer.Screen
+          name="Album"
+          component={Album}
+          options={{
+            drawerIcon: ({ color, size }) => (
+              <Ionicons name="book-outline" size={size} color={color} />
+            ),
+            headerTitle: ({ tintColor, style, children }) => (
+              <Text
+                style={[
+                  style,
+                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
                 ]}>
                 {children}
               </Text>
@@ -47,7 +107,7 @@ export  default function App() {
               <Text
                 style={[
                   style,
-                  { color: '#003CB3', fontSize: 18, fontWeight: 'bold' },
+                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
                 ]}>
                 {children}
               </Text>
