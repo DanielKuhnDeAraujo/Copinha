@@ -53,7 +53,7 @@ const Contato = () => {
         />
 
         <Text style={styles.label}>
-          Msg
+          Mensagem
         </Text>
 
         <TextInput
@@ -67,7 +67,7 @@ const Contato = () => {
 
         <Button
           title="Enviar"
-          color="#ff0000"
+          color="#3F795E"
           onPress={limparCampos}
         />
 
@@ -89,15 +89,15 @@ const styles = StyleSheet.create({
 
   card: {
     width: '100%',
-    backgroundColor: '#000',
+    backgroundColor: '#f7ff8d',
     borderWidth: 2,
-    borderColor: '#ff0000',
+    borderColor: '#3F795E',
     borderRadius: 20,
     padding: 20,
   },
 
   title: {
-    color: '#ffffff',
+    color: '#3F795E',
     fontSize: 28,
     fontWeight: 'bold',
     textAlign: 'center',
@@ -105,27 +105,27 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    color: '#fff',
+    color: '#3F795E',
     fontSize: 16,
     marginBottom: 5,
     marginTop: 10,
   },
 
   input: {
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#ffffff',
     color: '#fff',
     borderWidth: 1,
-    borderColor: '#ff0000',
+    borderColor: '#3F795E',
     borderRadius: 10,
     padding: 10,
     marginBottom: 10,
   },
 
   msgInput: {
-    backgroundColor: '#1e1e1e',
-    color: '#fff',
+    backgroundColor: '#ffffff',
+    color: '#ffffff',
     borderWidth: 1,
-    borderColor: '#ff0000',
+    borderColor: '#3F795E',
     borderRadius: 10,
     padding: 10,
     height: 120,

@@ -17,12 +17,22 @@ export  default function App() {
       <Drawer.Navigator
         screenOptions={{
           headerStyle: {
-          backgroundColor: '#00660e',
+          backgroundColor: '#f7ff8d',
+          borderBottomWidth: 2,
+          borderBottomColor : '#3F795E',
+          color : '#3F795E',
           },
-          drawerActiveTintColor: 'white',
-          drawerActiveBackgroundColor: '#003CB3',
-          drawerInactiveTintColor: '#003CB3',
-          drawerInactiveBackgroundColor: 'white',
+          drawerActiveTintColor: '#f7ff8d',
+          drawerActiveBackgroundColor: '#3F795E',
+          drawerInactiveTintColor: '#3F795E',
+          drawerInactiveBackgroundColor: '#f7ff8d',
+          drawerStyle: {
+            backgroundColor: '#2c2c74', // cor de fundo
+            width: 240,
+          },
+          drawerItemStyle:{
+            margin : 5,
+          }
         }}>
         <Drawer.Screen
           name="Home"
@@ -35,7 +45,7 @@ export  default function App() {
               <Text
                 style={[
                   style,
-                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                  { color: '#3F795E', fontSize: 18, fontWeight: 'bold' },
                 ]}>
                 {children}
               </Text>
@@ -47,13 +57,13 @@ export  default function App() {
           component={Historia}
           options={{
             drawerIcon: ({ color, size }) => (
-              <Ionicons name="book-outline" size={size} color={color} />
+              <Ionicons name="hourglass-outline" size={size} color={color} />
             ),
             headerTitle: ({ tintColor, style, children }) => (
               <Text
                 style={[
                   style,
-                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                  { color: '#3F795E', fontSize: 18, fontWeight: 'bold' },
                 ]}>
                 {children}
               </Text>
@@ -61,17 +71,17 @@ export  default function App() {
           }}
         />
         <Drawer.Screen
-          name="CopasBrasil"
+          name="Vitórias na Copa"
           component={CopasBrasil}
           options={{
             drawerIcon: ({ color, size }) => (
-              <Ionicons name="book-outline" size={size} color={color} />
+              <Ionicons name="trophy-outline" size={size} color={color} />
             ),
             headerTitle: ({ tintColor, style, children }) => (
               <Text
                 style={[
                   style,
-                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                  { color: '#3F795E', fontSize: 18, fontWeight: 'bold' },
                 ]}>
                 {children}
               </Text>
@@ -89,7 +99,7 @@ export  default function App() {
               <Text
                 style={[
                   style,
-                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                  { color: '#3F795E', fontSize: 18, fontWeight: 'bold' },
                 ]}>
                 {children}
               </Text>
@@ -107,7 +117,7 @@ export  default function App() {
               <Text
                 style={[
                   style,
-                  { color: '#ffffff', fontSize: 18, fontWeight: 'bold' },
+                  { color: '#3F795E', fontSize: 18, fontWeight: 'bold' },
                 ]}>
                 {children}
               </Text>

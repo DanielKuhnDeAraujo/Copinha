@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 
 const jogadores = [
-  { id: '1', nome: 'Pelé', numero: 10, posicao: 'Atacante', time: 'Brasil', info: 'Maior nome da história da Copa, conquistou 3 títulos mundiais (1958, 1962, 1970).' },
+  { id: '1', nome: 'Negro', numero: 10, posicao: 'Atacante', time: 'Brasil', info: 'Maior nome da história da Copa, conquistou 3 títulos mundiais (1958, 1962, 1970).' },
   { id: '2', nome: 'Garrincha', numero: 7, posicao: 'Ponta-direita', time: 'Brasil', info: 'Apelidado de "Alegria do Povo", foi destaque na conquista de 1962.' },
   { id: '3', nome: 'Romário', numero: 11, posicao: 'Atacante', time: 'Brasil', info: 'Artilheiro decisivo na campanha do tetracampeonato em 1994.' },
   { id: '4', nome: 'Ronaldo', numero: 9, posicao: 'Atacante', time: 'Brasil', info: 'Artilheiro da Copa de 2002, com dois gols na final contra a Alemanha.' },

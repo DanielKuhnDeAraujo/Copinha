@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, ScrollView } from 'react-native';
 function CopasBrasil() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.mainTitle}>As 5 Copas do Brasil</Text>
+      <Text style={styles.mainTitle}>As 5 Vitórias do Brasil</Text>
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>1958 - Suécia</Text>
