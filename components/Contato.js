@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
 
   input: {
     backgroundColor: '#ffffff',
-    color: '#fff',
+    color: '#3F795E',
     borderWidth: 1,
     borderColor: '#3F795E',
     borderRadius: 10,
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
 
   msgInput: {
     backgroundColor: '#ffffff',
-    color: '#ffffff',
+    color: '#3F795E',
     borderWidth: 1,
     borderColor: '#3F795E',
     borderRadius: 10,

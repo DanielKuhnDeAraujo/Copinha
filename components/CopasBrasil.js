@@ -60,13 +60,13 @@ const styles = StyleSheet.create({
   mainTitle: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#1a1a1a',
+    color: '#285c44',
     textAlign: 'center',
     marginBottom: 24,
   },
   section: {
     marginBottom: 18,
-    backgroundColor: '#fff',
+    backgroundColor: '#faffb5',
     borderRadius: 10,
     padding: 16,
     shadowColor: '#000',
@@ -78,12 +78,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1a1a1a',
+    color: '#3F795E',
     marginBottom: 8,
   },
   text: {
     fontSize: 15,
-    color: '#444',
+    color: '#3F795E',
     lineHeight: 22,
   },
 });

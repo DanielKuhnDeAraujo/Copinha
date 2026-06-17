@@ -27,7 +27,7 @@ export  default function App() {
           drawerInactiveTintColor: '#3F795E',
           drawerInactiveBackgroundColor: '#f7ff8d',
           drawerStyle: {
-            backgroundColor: '#2c2c74', // cor de fundo
+            backgroundColor: "#177248",//'#2c2c74', // cor de fundo
             width: 240,
           },
           drawerItemStyle:{
