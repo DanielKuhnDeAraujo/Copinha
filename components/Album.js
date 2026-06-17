@@ -3,18 +3,158 @@ import {
   StyleSheet,
   Text,
   View,
+  Image,
   FlatList,
   TouchableOpacity,
   Modal,
+  ScrollView,
 } from 'react-native';
 
 const jogadores = [
-  { id: '1', nome: 'Negro', numero: 10, posicao: 'Atacante', time: 'Brasil', info: 'Maior nome da história da Copa, conquistou 3 títulos mundiais (1958, 1962, 1970).' },
-  { id: '2', nome: 'Garrincha', numero: 7, posicao: 'Ponta-direita', time: 'Brasil', info: 'Apelidado de "Alegria do Povo", foi destaque na conquista de 1962.' },
-  { id: '3', nome: 'Romário', numero: 11, posicao: 'Atacante', time: 'Brasil', info: 'Artilheiro decisivo na campanha do tetracampeonato em 1994.' },
-  { id: '4', nome: 'Ronaldo', numero: 9, posicao: 'Atacante', time: 'Brasil', info: 'Artilheiro da Copa de 2002, com dois gols na final contra a Alemanha.' },
-  { id: '5', nome: 'Maradona', numero: 10, posicao: 'Meio-campo', time: 'Argentina', info: 'Liderou a Argentina ao título de 1986, com uma das melhores atuações individuais da história.' },
-  { id: '6', nome: 'Messi', numero: 10, posicao: 'Atacante', time: 'Argentina', info: 'Conquistou seu primeiro título mundial em 2022, no Catar.' },
+  {
+    id: '1',
+    nome: 'Raphinha',
+    nascimento: '14-12-1996',
+    altura: '1,76m',
+    peso: '74kg',
+    clube: 'FC Barcelona (ESP)',
+    imagem: require('../assets/raphinha.png'),
+  },
+  {
+    id: '2',
+    nome: 'Estêvão',
+    nascimento: '24-04-2007',
+    altura: '1,76m',
+    peso: '71kg',
+    clube: 'Chelsea FC (ENG)',
+    imagem: require('../assets/estevao.png'),
+  },
+  {
+    id: '3',
+    nome: 'Bruno Guimarães',
+    nascimento: '16-11-1997',
+    altura: '1,82m',
+    peso: '74kg',
+    clube: 'Newcastle United FC (ENG)',
+    imagem: require('../assets/bruno_guimaraes.png'),
+  },
+  {
+    id: '4',
+    nome: 'Casemiro',
+    nascimento: '23-2-1992',
+    altura: '1,85m',
+    peso: '84kg',
+    clube: 'Manchester United FC (ENG)',
+    imagem: require('../assets/casemiro.png'),
+  },
+  {
+    id: '6',
+    nome: 'Marquinhos',
+    nascimento: '14-5-1994',
+    altura: '1,83m',
+    peso: '75kg',
+    clube: 'Paris Saint-Germain (FRA)',
+    imagem: require('../assets/marquinhos.png'),
+  },
+  {
+    id: '7',
+    nome: 'Éder Militão',
+    nascimento: '18-01-1998',
+    altura: '1,86m',
+    peso: '78kg',
+    clube: 'Real Madrid CF (ESP)',
+    imagem: require('../assets/eder_militao.png'),
+  },
+  {
+    id: '8',
+    nome: 'Gabriel Magalhães',
+    nascimento: '19-12-1997',
+    altura: '1,90m',
+    peso: '87kg',
+    clube: 'Arsenal FC (ENG)',
+    imagem: require('../assets/gabriel_magalhaes.png'),
+  },
+  {
+    id: '9',
+    nome: 'Danilo',
+    nascimento: '15-7-1991',
+    altura: '1,84m',
+    peso: '78kg',
+    clube: 'Clube de Regatas do Flamengo (BRA)',
+    imagem: require('../assets/danilo.png'),
+  },
+  {
+    id: '10',
+    nome: 'Wesley',
+    nascimento: '6-9-2003',
+    altura: '1,73m',
+    peso: '70kg',
+    clube: 'AS Roma (ITA)',
+    imagem: require('../assets/wesley.png'),
+  },
+  {
+    id: '11',
+    nome: 'Lucas Paquetá',
+    nascimento: '27-8-1997',
+    altura: '1,80m',
+    peso: '72kg',
+    clube: 'West Ham United FC (ENG)',
+    imagem: require('../assets/lucas_paqueta.png'),
+  },
+  {
+    id: '12',
+    nome: 'Luiz Henrique',
+    nascimento: '2-1-2001',
+    altura: '1,82m',
+    peso: '77kg',
+    clube: 'FC Zenit Saint Petersburg (RUS)',
+    imagem: require('../assets/luiz_henrique.png'),
+  },
+  {
+    id: '13',
+    nome: 'Vinícius Júnior',
+    nascimento: '12-7-2000',
+    altura: '1,76m',
+    peso: '73kg',
+    clube: 'Real Madrid CF (ESP)',
+    imagem: require('../assets/vinicius_junior.png'),
+  },
+  {
+    id: '14',
+    nome: 'Rodrygo',
+    nascimento: '09-01-2001',
+    altura: '1,74m',
+    peso: '64kg',
+    clube: 'Real Madrid CF (ESP)',
+    imagem: require('../assets/rodrygo.png'),
+  },
+  {
+    id: '15',
+    nome: 'João Pedro',
+    nascimento: '26-09-2001',
+    altura: '1,82m',
+    peso: '72kg',
+    clube: 'Chelsea FC (ENG)',
+    imagem: require('../assets/joao_pedro.png'),
+  },
+  {
+    id: '16',
+    nome: 'Matheus Cunha',
+    nascimento: '27-05-1999',
+    altura: '1,83m',
+    peso: '76kg',
+    clube: 'Manchester United FC (ENG)',
+    imagem: require('../assets/matheus_cunha.png'),
+  },
+  {
+    id: '17',
+    nome: 'Gabriel Martinelli',
+    nascimento: '18-06-2001',
+    altura: '1,78m',
+    peso: '75kg',
+    clube: 'Arsenal FC (ENG)',
+    imagem: require('../assets/gabriel_martinelli.png'),
+  },
 ];
 
 function Album() {
@@ -22,20 +162,29 @@ function Album() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.mainTitle}>Álbum da Copa</Text>
-
       <FlatList
         data={jogadores}
         numColumns={3}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.grid}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Text style={styles.mainTitle}>Álbum Copinha</Text>
+            <Text style={styles.subTitle}>
+              Seleção Brasileira • Copa do Mundo 2026
+            </Text>
+          </View>
+        }
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.figurinha}
             onPress={() => setSelecionado(item)}
           >
-            <Text style={styles.numero}>{item.numero}</Text>
-            <Text style={styles.nomeFigurinha}>{item.nome}</Text>
+            <Image
+              source={item.imagem}
+              style={styles.figurinhaImagem}
+              resizeMode="contain"
+            />
           </TouchableOpacity>
         )}
       />
@@ -49,20 +198,42 @@ function Album() {
         <View style={styles.overlay}>
           <View style={styles.modalContent}>
             {selecionado && (
-              <>
-                <Text style={styles.modalNome}>{selecionado.nome}</Text>
-                <Text style={styles.modalDetalhe}>Time: {selecionado.time}</Text>
-                <Text style={styles.modalDetalhe}>Posição: {selecionado.posicao}</Text>
-                <Text style={styles.modalDetalhe}>Número: {selecionado.numero}</Text>
-                <Text style={styles.modalInfo}>{selecionado.info}</Text>
+              <ScrollView showsVerticalScrollIndicator={false}>
+                <View style={styles.modalHeader}>
+                  <Image source={selecionado.imagem} style={styles.modalImagem} resizeMode="contain" />
+                </View>
 
-                <TouchableOpacity
-                  style={styles.fecharBotao}
-                  onPress={() => setSelecionado(null)}
-                >
-                  <Text style={styles.fecharTexto}>Fechar</Text>
-                </TouchableOpacity>
-              </>
+                <View style={styles.modalBody}>
+                  <Text style={styles.modalNome}>{selecionado.nome}</Text>
+                  <Text style={styles.modalSelecao}>Seleção Brasileira</Text>
+
+                  <View style={styles.infoLinha}>
+                    <Text style={styles.infoLabel}>Nascimento</Text>
+                    <Text style={styles.infoValor}>{selecionado.nascimento}</Text>
+                  </View>
+                  <View style={styles.infoLinha}>
+                    <Text style={styles.infoLabel}>Altura</Text>
+                    <Text style={styles.infoValor}>{selecionado.altura}</Text>
+                  </View>
+                  <View style={styles.infoLinha}>
+                    <Text style={styles.infoLabel}>Peso</Text>
+                    <Text style={styles.infoValor}>{selecionado.peso}</Text>
+                  </View>
+                  <View style={[styles.infoLinha, styles.infoLinhaUltima]}>
+                    <Text style={styles.infoLabel}>Clube</Text>
+                    <Text style={styles.infoValor}>{selecionado.clube}</Text>
+                  </View>
+                </View>
+
+                <View style={styles.modalFooter}>
+                  <TouchableOpacity
+                    style={styles.fecharBotao}
+                    onPress={() => setSelecionado(null)}
+                  >
+                    <Text style={styles.fecharTexto}>Fechar</Text>
+                  </TouchableOpacity>
+                </View>
+              </ScrollView>
             )}
           </View>
         </View>
@@ -74,80 +245,109 @@ function Album() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
-    padding: 20,
+    backgroundColor: '#177248',
+  },
+  header: {
+    paddingTop: 16,
+    paddingBottom: 16,
+    alignItems: 'center',
+    backgroundColor: '#177248',
   },
   mainTitle: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#1a1a1a',
+    color: '#ffd400',
     textAlign: 'center',
-    marginBottom: 20,
+  },
+  subTitle: {
+    fontSize: 13,
+    color: '#e6f5ec',
+    marginTop: 4,
   },
   grid: {
+    padding: 10,
     paddingBottom: 40,
   },
   figurinha: {
-    flex: 1,
-    margin: 6,
-    aspectRatio: 1,
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    justifyContent: 'center',
+    width: '31%',
+    margin: '1.16%',
+    overflow: 'hidden',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
+    paddingBottom: 8,
   },
-  numero: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#1a1a1a',
-  },
-  nomeFigurinha: {
-    fontSize: 13,
-    color: '#444',
-    marginTop: 4,
-    textAlign: 'center',
+  figurinhaImagem: {
+    width: '100%',
+    height: 160,
   },
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(0,0,0,0.6)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalContent: {
-    width: '80%',
+    width: '88%',
+    maxHeight: 600,
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 24,
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
+  modalHeader: {
+    backgroundColor: '#8fd9c4',
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalImagem: {
+    width: '60%',
+    height: 220,
+    marginVertical: 12,
+  },
+  modalBody: {
+    padding: 20,
   },
   modalNome: {
     fontSize: 22,
     fontWeight: 'bold',
     color: '#1a1a1a',
-    marginBottom: 8,
-  },
-  modalDetalhe: {
-    fontSize: 15,
-    color: '#444',
-    marginBottom: 4,
-  },
-  modalInfo: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 12,
     textAlign: 'center',
-    lineHeight: 20,
+  },
+  modalSelecao: {
+    fontSize: 13,
+    color: '#0b5e3a',
+    fontWeight: '600',
+    textAlign: 'center',
+    marginBottom: 14,
+  },
+  infoLinha: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  infoLinhaUltima: {
+    borderBottomWidth: 0,
+  },
+  infoLabel: {
+    fontSize: 14,
+    color: '#777',
+  },
+  infoValor: {
+    fontSize: 14,
+    color: '#1a1a1a',
+    fontWeight: '600',
+    flexShrink: 1,
+    textAlign: 'right',
+  },
+  modalFooter: {
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+    alignItems: 'center',
   },
   fecharBotao: {
-    marginTop: 20,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#0b5e3a',
     paddingVertical: 10,
-    paddingHorizontal: 24,
+    paddingHorizontal: 28,
     borderRadius: 8,
   },
   fecharTexto: {
